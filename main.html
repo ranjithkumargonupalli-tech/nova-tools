@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nova Portal - AI Tools Hub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ===== CSS VARIABLES ===== */
+    :root {
+      --bg-gradient: linear-gradient(-45deg, #1f1c2c, #928dab, #2c3e50, #3498db);
+      --bg-card: rgba(0, 0, 0, 0.4);
+      --text: #fff;
+      --text-muted: rgba(255,255,255,0.7);
+      --btn-bg: linear-gradient(135deg, #ff6f61, #ff3b2e);
+      --shadow: 0 20px 40px rgba(0,0,0,0.3);
+      --border: 1px solid rgba(255,255,255,0.2);
+      --transition: all 0.3s ease;
+      --card-width: 240px;
+      --card-height: 300px;
+      --spacing: 25px;
+    }
+
+    .light-mode {
+      --bg-gradient: linear-gradient(-45deg, #f0f4ff, #e8f2ff, #f8fbff, #e0f2fe);
+      --bg-card: rgba(255,255,255,0.8);
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --btn-bg: linear-gradient(135deg, #0ea5e9, #6366f1);
+      --shadow: 0 20px 40px rgba(0,0,0,0.1);
+      --border: 1px solid rgba(0,0,0,0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      text-decoration: none;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-gradient);
+      background-size: 400% 400%;
+      animation: gradientBG 20s ease infinite;
+      color: var(--text);
+      min-height: 100vh;
+      padding: 80px 20px;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .particle-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        radial-gradient(2px 2px at 20px 30px, rgba(255,255,255,0.15), transparent),
+        radial-gradient(2px 2px at 40px 70px, rgba(0,230,255,0.1), transparent),
+        radial-gradient(1px 1px at 90px 40px, rgba(255,255,255,0.2), transparent);
+      background-repeat: repeat;
+      background-size: 250px 150px;
+      animation: sparkle 20s linear infinite;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.4;
+    }
+
+    @keyframes sparkle {
+      from { transform: translateY(0px); }
+      to { transform: translateY(-200px); }
+    }
+
+    .logo {
+      display: block;
+      margin: 0 auto 30px;
+      width: 120px;
+      height: auto;
+      animation: logoFloat 4s ease-in-out infinite;
+      filter: drop-shadow(0 0 20px rgba(0,230,255,0.4));
+    }
+
+    @keyframes logoFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    h1 {
+      font-size: 3.5em;
+      font-weight: 700;
+      margin-bottom: 10px;
+      text-align: center;
+      background: linear-gradient(135deg, #fff, var(--primary, #00e6ff), #fff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 30px rgba(255,255,255,0.3);
+    }
+
+    .subtitle {
+      font-size: 1.3em;
+      text-align: center;
+      margin-bottom: 60px;
+      opacity: 0.9;
+      color: var(--text-muted);
+    }
+
+    /* ===== CONTROLS ===== */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 40px;
+      align-items: center;
+    }
+
+    .search-box input {
+      padding: 12px 20px;
+      border-radius: 50px;
+      border: var(--border);
+      background: rgba(255,255,255,0.2);
+      color: var(--text);
+      font-size: 1em;
+      width: 300px;
+      backdrop-filter: blur(5px);
+      outline: none;
+    }
+
+    .search-box input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .theme-toggle button {
+      padding: 10px 20px;
+      border-radius: 50px;
+      border: var(--border);
+      background: rgba(255,255,255,0.2);
+      color: var(--text);
+      cursor: pointer;
+      backdrop-filter: blur(5px);
+      transition: var(--transition);
+      font-size: 0.95em;
+    }
+
+    .theme-toggle button:hover {
+      background: var(--btn-bg);
+      transform: scale(1.05);
+    }
+
+    /* ===== TOOL GRID ===== */
+    .tools-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--spacing);
+      margin-bottom: 40px;
+    }
+
+    .tool-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: var(--card-width);
+      height: var(--card-height);
+      border-radius: 30px;
+      transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      text-align: center;
+      padding: 20px;
+      background: linear-gradient(145deg, #667eea, #764ba2); /* fallback */
+      border: var(--border);
+      backdrop-filter: blur(5px);
+    }
+
+    .tool-card:nth-child(1) { background: linear-gradient(145deg, #667eea, #764ba2, #5a3f8c); }
+    .tool-card:nth-child(2) { background: linear-gradient(145deg, #f093fb, #f5576c, #d9465f); }
+    .tool-card:nth-child(3) { background: linear-gradient(145deg, #4facfe, #00f2fe, #00c6d7); }
+    .tool-card:nth-child(4) { background: linear-gradient(145deg, #43e97b, #38f9d7, #20d9a6); }
+    .tool-card:nth-child(5) { background: linear-gradient(145deg, #fa709a, #fee140, #f5a442); }
+    .tool-card:nth-child(6) { background: linear-gradient(145deg, #a8edea, #fed6e3, #f8b5d3); }
+    .tool-card:nth-child(7) { background: linear-gradient(145deg, #ff9a9e, #fecfef, #f9a8c1); }
+
+    .tool-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: 0.5s;
+    }
+
+    .tool-card:hover::before {
+      left: 100%;
+    }
+
+    .tool-card:hover {
+      transform: translateY(-15px) scale(1.02);
+      box-shadow: 0 35px 70px rgba(0,0,0,0.5);
+    }
+
+    .tool-icon {
+      width: 100px;
+      height: 100px;
+      margin-bottom: 20px;
+      border-radius: 25px;
+      padding: 20px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.25), rgba(255,255,255,0.15));
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5em;
+      transition: all 0.4s ease;
+      border: 3px solid rgba(255,255,255,0.3);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    .tool-card:hover .tool-icon {
+      transform: scale(1.15);
+      background: linear-gradient(145deg, rgba(255,255,255,0.4), rgba(255,255,255,0.25));
+      border-color: rgba(255,255,255,0.6);
+    }
+
+    .tool-title {
+      font-size: 1.5em;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #fff;
+      text-shadow: 0 3px 15px rgba(0,0,0,0.6);
+    }
+
+    .tool-desc {
+      font-size: 0.95em;
+      color: rgba(255,255,255,0.95);
+      line-height: 1.5;
+      font-weight: 500;
+      padding: 0 10px;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      text-align: center;
+      margin-top: 80px;
+      padding: 20px 10px;
+      opacity: 0.7;
+      font-size: 0.9em;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    /* ===== NO RESULTS MESSAGE ===== */
+    .no-results {
+      text-align: center;
+      font-size: 1.2em;
+      padding: 40px;
+      color: var(--text-muted);
+      width: 100%;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      h1 { font-size: 2.5em; }
+      .subtitle { font-size: 1.1em; margin-bottom: 40px; }
+      .tool-card { width: 200px; height: 260px; }
+      .tool-icon { width: 80px; height: 80px; font-size: 2em; }
+      .tool-title { font-size: 1.3em; }
+    }
+  </style>
+</head>
+<body class="dark-mode">
+  <div class="particle-bg"></div>
+  <div class="container">
+    <img src="logo.png" alt="Nova Logo" class="logo">
+    <h1>Nova Tools</h1>
+    <p class="subtitle">Explore AI-powered tools for every role</p>
+
+    <!-- Controls -->
+    <div class="controls">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search categories...">
+      </div>
+      <div class="theme-toggle">
+        <button id="themeToggle">🌙 Dark</button>
+      </div>
+    </div>
+
+    <!-- Category Grid -->
+    <div class="tools-grid" id="categoriesGrid">
+      <a href="student1.html" class="tool-card" data-title="Student Tools" data-desc="Study aids, homework help, grade trackers">
+        <div class="tool-icon">🎓</div>
+        <div class="tool-title">Student Tools</div>
+        <div class="tool-desc">Study aids, homework help, grade trackers</div>
+      </a>
+      <a href="teacher1.html" class="tool-card" data-title="Teacher Tools" data-desc="Lesson plans, grading, student management">
+        <div class="tool-icon">👨‍🏫</div>
+        <div class="tool-title">Teacher Tools</div>
+        <div class="tool-desc">Lesson plans, grading, student management</div>
+      </a>
+      <a href="developer1.html" class="tool-card" data-title="Developer Tools" data-desc="Code assistant, debugging, API docs">
+        <div class="tool-icon">💻</div>
+        <div class="tool-title">Developer Tools</div>
+        <div class="tool-desc">Code assistant, debugging, API docs</div>
+      </a>
+      <a href="gamer1.html" class="tool-card" data-title="Gamer Tools" data-desc="Game guides, stats trackers, tips">
+        <div class="tool-icon">🎮</div>
+        <div class="tool-title">Gamer Tools</div>
+        <div class="tool-desc">Game guides, stats trackers, tips</div>
+      </a>
+      <a href="custom1.html" class="tool-card" data-title="Custom Tools" data-desc="Personalized AI tools & workflows">
+        <div class="tool-icon">⚙️</div>
+        <div class="tool-title">Custom Tools</div>
+        <div class="tool-desc">Personalized AI tools & workflows</div>
+      </a>
+      <a href="entertainment1.html" class="tool-card" data-title="Entertainment" data-desc="Movies, music, fun content discovery">
+        <div class="tool-icon">🎬</div>
+        <div class="tool-title">Entertainment</div>
+        <div class="tool-desc">Movies, music, fun content discovery</div>
+      </a>
+      <a href="cartoon1.html" class="tool-card" data-title="Cartoons Tools" data-desc="Animation, characters, fan content">
+        <div class="tool-icon">🦸‍♂️</div>
+        <div class="tool-title">Cartoons Tools</div>
+        <div class="tool-desc">Animation, characters, fan content</div>
+      </a>
+    </div>
+
+    <!-- Footer Disclaimer -->
+    <div class="footer">
+      Nova is a directory of educational tools. We are not responsible for the content or privacy practices of external sites. All trademarks belong to their respective owners.
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // Theme toggle
+      const themeToggle = document.getElementById('themeToggle');
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'light') {
+        document.body.classList.add('light-mode');
+        themeToggle.textContent = '☀️ Light';
+      }
+
+      themeToggle.addEventListener('click', () => {
+        document.body.classList.toggle('light-mode');
+        const isLight = document.body.classList.contains('light-mode');
+        themeToggle.textContent = isLight ? '☀️ Light' : '🌙 Dark';
+        localStorage.setItem('theme', isLight ? 'light' : 'dark');
+      });
+
+      // Search filter for categories
+      const searchInput = document.getElementById('searchInput');
+      const cards = document.querySelectorAll('.tool-card');
+      const grid = document.getElementById('categoriesGrid');
+      let noResultsMsg = null;
+
+      searchInput.addEventListener('input', function() {
+        const query = this.value.toLowerCase().trim();
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+          const title = card.querySelector('.tool-title').textContent.toLowerCase();
+          const desc = card.querySelector('.tool-desc').textContent.toLowerCase();
+          const matches = title.includes(query) || desc.includes(query);
+          card.style.display = matches ? 'flex' : 'none';
+          if (matches) visibleCount++;
+        });
+
+        if (visibleCount === 0) {
+          if (!noResultsMsg) {
+            noResultsMsg = document.createElement('div');
+            noResultsMsg.className = 'no-results';
+            noResultsMsg.textContent = 'No categories match your search.';
+            grid.appendChild(noResultsMsg);
+          }
+        } else {
+          if (noResultsMsg) noResultsMsg.remove();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

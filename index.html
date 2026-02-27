@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Nova Portal - Intro</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  #introPage {
+    font-family:'Segoe UI', sans-serif;
+    background: linear-gradient(-45deg, #1f1c2c, #3b2e5a, #4b79a1, #283e51);
+    background-size: 400% 400%;
+    animation: bgMove 10s ease infinite;
+    height: 100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    color:white;
+    text-align:center;
+  }
+
+  @keyframes bgMove {
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+  }
+
+  .circle {
+    position:absolute;
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    background:rgba(255,255,255,0.1);
+    animation: float 6s infinite ease-in-out;
+  }
+
+  @keyframes float {
+    0% { transform:translateY(0px); }
+    50% { transform:translateY(-30px); }
+    100% { transform:translateY(0px); }
+  }
+
+  .circle:nth-child(1) { top:10%; left:15%; animation-duration:7s; }
+  .circle:nth-child(2) { top:70%; left:70%; animation-duration:5s; }
+  .circle:nth-child(3) { top:20%; left:75%; animation-duration:8s; }
+
+  .intro-container {
+    animation:fadeIn 2s ease;
+  }
+
+  @keyframes fadeIn {
+    from {opacity:0; transform:scale(0.8);}
+    to {opacity:1; transform:scale(1);}
+  }
+
+  #introPage h1 {
+    font-size:3.5em;
+    text-shadow:0 0 25px rgba(255,255,255,0.5);
+    animation: glow 3s infinite alternate;
+  }
+
+  @keyframes glow {
+    0% { text-shadow:0 0 15px #fff; }
+    100% { text-shadow:0 0 35px #87CEFA; }
+  }
+
+  #introPage p {
+    margin-top:10px;
+    font-size:1.3em;
+    opacity:0.9;
+  }
+
+  .intro-btn {
+    display:inline-block;
+    margin-top:25px;
+    padding:12px 35px;
+    background:white;
+    color:#1f1c2c;
+    text-decoration:none;
+    font-weight:bold;
+    border-radius:40px;
+    font-size:1.1em;
+    transition:0.3s;
+    box-shadow:0 0 20px rgba(255,255,255,0.5);
+    cursor:pointer;
+  }
+
+  .intro-btn:hover {
+    transform:scale(1.1);
+    box-shadow:0 0 25px white, 0 0 50px #87CEFA;
+  }
+
+  .logo-img {
+    width: 180px;
+    height: auto;
+    margin-bottom: 25px;
+    animation: logoFloat 4s ease-in-out infinite;
+    filter: drop-shadow(0 0 10px white);
+  }
+
+  @keyframes logoFloat {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+    100% { transform: translateY(0); }
+  }
+
+  /* Chatbot button styles */
+  .chat-widget {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 9999;
+  }
+
+  .chat-button {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #00e6ff, #7c3aed);
+    border: 3px solid rgba(255,255,255,0.3);
+    cursor: pointer;
+    box-shadow: 0 20px 40px rgba(0,230,255,0.4), inset 0 1px 0 rgba(255,255,255,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(20px);
+  }
+
+  .chat-button::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255,255,255,0.4);
+    border-radius: 50%;
+    transition: all 0.4s ease;
+    transform: translate(-50%, -50%);
+  }
+
+  .chat-button:hover::before {
+    width: 120px;
+    height: 120px;
+  }
+
+  .chat-button:hover {
+    transform: scale(1.15) rotate(360deg);
+    box-shadow: 0 30px 60px rgba(0,230,255,0.6);
+  }
+</style>
+</head>
+<body>
+<div id="introPage">
+  <div class="circle"></div>
+  <div class="circle"></div>
+  <div class="circle"></div>
+
+  <div class="intro-container">
+    <!-- Local logo – make sure logo.png is in the same folder as this HTML file -->
+    <img src="logo.png" alt="Nova Logo" class="logo-img" />
+    <h1>Welcome to Nova</h1>
+    <p>Your Smart AI Chatbot Portal</p>
+    <div class="intro-btn" onclick="window.location.href='main.html'" tabindex="0">Enter</div>
+  </div>
+</div>
+
+<!-- Chatbot widget -->
+<div class="chat-widget">
+  <a href="chatbot.html" class="chat-button" title="Open Nova AI Assistant">
+    <svg viewBox="0 0 24 24" fill="white" width="32" height="32">
+      <path d="M12 2C6.48 2 2 6.48 2 12c0 1.54.36 3 .97 4.29L2 22l5.71-.97C9 21.64 10.46 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18c-1.38 0-2.68-.29-3.86-.82l-.27-.13-2.82.48.48-2.82-.13-.27C4.29 14.68 4 13.38 4 12c0-4.41 3.59-8 8-8s8 3.59 8 8-3.59 8-8 8z"/>
+    </svg>
+  </a>
+</div>
+</body>
+</html>
